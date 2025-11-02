@@ -1,0 +1,140 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pikazues Abode ⚡ Pikachu Robux Shop</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: linear-gradient(to bottom, #fff685 0%, #ffe066 100%);
+      background-attachment: fixed;
+    }
+    .pikachu-theme {
+      color: #333;
+    }
+    .pikachu-header {
+      background-color: #ffcc00;
+      border-bottom: 5px solid #fadb0f;
+    }
+    .pikachu-card {
+      background-color: #fff9c4;
+      border: 2px solid #ffde00;
+      transition: transform 0.2s;
+    }
+    .pikachu-card:hover {
+      transform: scale(1.03);
+    }
+    .pikachu-btn {
+      background-color: #ffcb05;
+      color: #2c2c2c;
+      border: 2px solid #3b3b3b;
+    }
+    .pikachu-btn:hover {
+      background-color: #ffe600;
+    }
+    .pikachu-footer {
+      background-color: #ffcc00;
+      border-top: 3px solid #fadb0f;
+      color: #2c2c2c;
+    }
+  </style>
+</head>
+<body class="pikachu-theme font-sans">
+  <header class="pikachu-header py-6 shadow-lg text-center">
+    <h1 class="text-4xl font-extrabold tracking-wide">⚡ Pikazues Abode ⚡</h1>
+    <p class="text-lg mt-2">Affordable Robux for sale — powered by Pikachu energy!</p>
+    <a class="underline text-blue-800" href="https://www.roblox.com/communities/4135473/Pikazues#!/about" target="_blank">Join the Roblox Group ⚡</a>
+  </header>  <main class="max-w-5xl mx-auto mt-10 grid grid-cols-1 md:grid-cols-3 gap-8 px-4">
+    <section class="md:col-span-2">
+      <div class="rounded-2xl shadow-xl p-6 bg-yellow-100 border-4 border-yellow-300">
+        <h2 class="text-2xl font-bold mb-4 text-center">💰 Pikazues Robux Pricelist 💰</h2>
+        <div id="products" class="grid grid-cols-2 gap-4"></div>
+      </div>
+    </section><aside class="rounded-2xl shadow-xl p-6 bg-yellow-50 border-4 border-yellow-300">
+  <h3 class="font-bold text-xl mb-4 text-center">🛒 Your Cart</h3>
+  <div id="cart-items" class="text-sm text-gray-700"></div>
+  <div class="mt-6 border-t pt-4">
+    <div class="flex justify-between text-lg font-semibold">
+      <span>Total</span>
+      <span id="cart-total">₱0</span>
+    </div>
+    <button id="checkoutBtn" class="pikachu-btn mt-4 w-full py-2 rounded-xl font-bold disabled:opacity-60">Checkout ⚡</button>
+  </div>
+</aside>
+
+  </main>  <footer class="pikachu-footer mt-12 py-4 text-center text-sm">
+    ⚡ Powered by Pikachu vibes — Pikazues Abode © 2025 ⚡
+  </footer>  <script>
+  const PRODUCTS = [
+    {id:100, label:'100 Robux', price:45},
+    {id:200, label:'200 Robux', price:85},
+    {id:300, label:'300 Robux', price:125},
+    {id:400, label:'400 Robux', price:155},
+    {id:500, label:'500 Robux', price:190},
+    {id:600, label:'600 Robux', price:230},
+    {id:700, label:'700 Robux', price:260},
+    {id:800, label:'800 Robux', price:295},
+    {id:900, label:'900 Robux', price:325},
+    {id:1000, label:'1000 Robux', price:360},
+  ];
+
+  const productsDiv = document.getElementById('products');
+  const cartItemsDiv = document.getElementById('cart-items');
+  const cartTotalSpan = document.getElementById('cart-total');
+  const checkoutBtn = document.getElementById('checkoutBtn');
+  let cart = [];
+
+  function renderProducts() {
+    PRODUCTS.forEach(p => {
+      const card = document.createElement('div');
+      card.className = 'pikachu-card p-3 rounded-lg shadow text-center';
+      card.innerHTML = `
+        <div class="font-bold text-xl">${p.label}</div>
+        <div class="text-gray-800 mb-3">₱${p.price}</div>
+        <button class="pikachu-btn px-3 py-1 rounded-lg font-semibold addBtn" data-id="${p.id}">Add ⚡</button>
+      `;
+      productsDiv.appendChild(card);
+    });
+  }
+
+  function renderCart() {
+    cartItemsDiv.innerHTML = '';
+    if (cart.length === 0) {
+      cartItemsDiv.innerHTML = '<p class="text-gray-600">Your cart is empty, trainer!</p>';
+      cartTotalSpan.textContent = '₱0';
+      checkoutBtn.disabled = true;
+      return;
+    }
+    checkoutBtn.disabled = false;
+    let total = 0;
+    cart.forEach((item, idx) => {
+      const div = document.createElement('div');
+      div.className = 'flex justify-between items-center border-b py-1';
+      div.innerHTML = `
+        <span>${item.label}</span>
+        <span>₱${item.price} <button class='text-red-600 ml-2 removeBtn' data-idx='${idx}'>✕</button></span>
+      `;
+      cartItemsDiv.appendChild(div);
+      total += item.price;
+    });
+    cartTotalSpan.textContent = '₱' + total;
+  }
+
+  document.addEventListener('click', (e) => {
+    if (e.target.matches('.addBtn')) {
+      const id = Number(e.target.dataset.id);
+      const prod = PRODUCTS.find(p => p.id === id);
+      cart.push(prod);
+      renderCart();
+    }
+    if (e.target.matches('.removeBtn')) {
+      const idx = Number(e.target.dataset.idx);
+      cart.splice(idx, 1);
+      renderCart();
+    }
+  });
+
+  renderProducts();
+  renderCart();
+  </script></body>
+</html>
